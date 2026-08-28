@@ -26,7 +26,7 @@ jobs:
   csv-preflight:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check CSV structure
         uses: softpeanut/csv-structural-preflight@v1
         with:
@@ -35,7 +35,7 @@ jobs:
           report_path: ${{ runner.temp }}/import.issues.csv
       - name: Preserve evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: csv-preflight
           if-no-files-found: warn
